@@ -8,13 +8,12 @@ A free, dead-simple lead tracker and follow-up system for small business owners.
 
 You do not need an account, and you do not need to install anything. Pick the option that fits you.
 
-### Option 1: Open and use it right now
+### Option 1: Open and use it right now (1 click)
 
-1. Click [**index.html**](index.html) in the file list above.
-2. Click the **Download raw file** button (the download icon at the top right of the file view).
-3. Open your Downloads folder and double-click `index.html`.
+- **Try it live in your browser:** [Open 5-Minute Lead System](https://guardian1076.github.io/5-minute-lead-system/) (your leads save privately on your own device)
+- **Or download it for offline use:** Click [**index.html**](index.html) in the file list above, tap **Download raw file**, and double-click it from your Downloads folder.
 
-It opens in your web browser and works offline. Five sample leads are loaded so you can see how it works. Click **Clear All** when you are ready to add your own.
+Five sample leads are loaded so you can see how it works. Open **Save / Restore** and click **Clear All Leads** when you are ready to add your own.
 
 ### Option 2: Have ChatGPT, Claude, or Grok set it up for your business in 2 minutes
 
