@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No More Sticky Notes | Speed-to-Lead &amp; Follow-Up Tracker</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --text: #1e293b;
+    --muted: #5b6878;
+    --line: #e2e8f0;
+    --line-strong: #cbd5e1;
+    --brand: #ea580c;
+    --brand-dark: #c2410c;
+    --brand-soft: #fff1e8;
+    --navy: #0f1f3d;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --red-line: #fecaca;
+    --amber: #b45309;
+    --amber-soft: #fffbeb;
+    --amber-line: #fde68a;
+    --green: #15803d;
+    --green-soft: #f0fdf4;
+    --green-line: #bbf7d0;
+    --blue-soft: #eff6ff;
+    --radius: 14px;
+    --shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.04);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  .wrap { max-width: 1360px; margin: 0 auto; padding: 0 40px; }
+  .nowrap { white-space: nowrap; }
+
+  /* Header */
+  .topbar { background: var(--card); border-bottom: 1px solid var(--line); }
+  .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-top: 18px; padding-bottom: 18px; }
+  .brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+  .logo { width: 42px; height: 42px; border-radius: 11px; background: var(--navy); display: grid; place-items: center; flex: none; }
+  .logo svg { width: 24px; height: 24px; }
+  .brand h1 { margin: 0; font-size: 20px; line-height: 1.2; font-weight: 750; color: var(--ink); letter-spacing: -0.01em; white-space: nowrap; }
+  .brand p { margin: 2px 0 0; font-size: 13.5px; color: var(--muted); white-space: nowrap; }
+  .top-actions { display: flex; gap: 10px; flex: none; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    border: 1px solid var(--line-strong); background: var(--card); color: var(--ink);
+    border-radius: 10px; padding: 9px 14px; font-size: 14px; font-weight: 600;
+    white-space: nowrap; line-height: 1.3; transition: background .12s, border-color .12s, box-shadow .12s;
+  }
+  .btn:hover { background: #f8fafc; border-color: #94a3b8; }
+  .btn:focus-visible { outline: 3px solid #fdba74; outline-offset: 2px; }
+  .btn svg { width: 16px; height: 16px; flex: none; }
+  .btn-primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .btn-primary:hover { background: var(--brand-dark); border-color: var(--brand-dark); }
+  .btn-dark { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .btn-dark:hover { background: #1b315c; border-color: #1b315c; }
+  .btn-danger { color: var(--red); border-color: var(--red-line); }
+  .btn-danger:hover { background: var(--red-soft); border-color: #fca5a5; }
+  .btn-sm { padding: 6px 10px; font-size: 13px; border-radius: 8px; }
+  .btn-ghost { border-color: transparent; background: transparent; color: var(--muted); }
+  .btn-ghost:hover { background: #f1f5f9; border-color: transparent; color: var(--ink); }
+
+  main { padding-top: 28px; padding-bottom: 56px; }
+
+  /* Tabs + toolbar */
+  .controls { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
+  .tabs { display: inline-flex; background: #e7ebf1; border-radius: 12px; padding: 4px; gap: 4px; }
+  .tab { border: 0; background: transparent; padding: 9px 18px; border-radius: 9px; font-weight: 650; font-size: 14.5px; color: #475569; white-space: nowrap; }
+  .tab[aria-selected="true"] { background: var(--card); color: var(--ink); box-shadow: var(--shadow); }
+  .toolbar { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  /* KPI */
+  .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-bottom: 36px; }
+  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; position: relative; overflow: hidden; }
+  .kpi::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--navy); }
+  .kpi.alert::before { background: var(--red); }
+  .kpi.money::before { background: var(--brand); }
+  .kpi.won::before { background: var(--green); }
+  .kpi-label { font-size: 13px; font-weight: 650; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; }
+  .kpi-value { font-size: 32px; font-weight: 750; color: var(--ink); line-height: 1.15; margin-top: 10px; letter-spacing: -0.02em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .kpi.alert .kpi-value { color: var(--red); }
+  .kpi-sub { font-size: 13px; color: var(--muted); margin-top: 6px; white-space: nowrap; }
+
+  /* Section heads */
+  .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+  .section-head h2 { margin: 0; font-size: 22px; font-weight: 750; color: var(--ink); letter-spacing: -0.01em; }
+  .section-head p { margin: 4px 0 0; color: var(--muted); font-size: 14.5px; }
+  .seg { display: inline-flex; background: #e7ebf1; border-radius: 10px; padding: 3px; gap: 3px; }
+  .seg button { border: 0; background: transparent; padding: 7px 14px; border-radius: 8px; font-weight: 600; font-size: 13.5px; color: #475569; white-space: nowrap; }
+  .seg button[aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: var(--shadow); }
+
+  /* Legend */
+  .legend { display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 20px; font-size: 13.5px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .dot.red { background: var(--red); }
+  .dot.amber { background: #f59e0b; }
+
+  /* Board */
+  .board { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; align-items: start; }
+  .col { background: #ebeef3; border: 1px solid #e2e7ee; border-radius: var(--radius); padding: 12px; min-height: 220px; }
+  .col-head { display: flex; align-items: center; justify-content: space-between; padding: 4px 4px 12px; gap: 8px; }
+  .col-title { font-size: 14px; font-weight: 700; color: var(--ink); white-space: nowrap; display: inline-flex; align-items: center; gap: 7px; }
+  .stage-dot { width: 9px; height: 9px; border-radius: 50%; background: #64748b; }
+  .stage-NewLead .stage-dot { background: #2563eb; }
+  .stage-Contacted .stage-dot { background: #7c3aed; }
+  .stage-Quoted .stage-dot { background: #0891b2; }
+  .stage-FollowUp .stage-dot { background: #d97706; }
+  .stage-Won .stage-dot { background: var(--green); }
+  .stage-Lost .stage-dot { background: #94a3b8; }
+  .col-count { font-size: 12.5px; font-weight: 700; color: #475569; background: var(--card); border: 1px solid var(--line); border-radius: 999px; min-width: 24px; text-align: center; padding: 1px 7px; }
+  .col-body { display: flex; flex-direction: column; gap: 10px; }
+  .col-empty { border: 1.5px dashed var(--line-strong); border-radius: 10px; padding: 18px 8px; text-align: center; color: #7b8794; font-size: 13px; white-space: nowrap; }
+
+  .lead-card { background: var(--card); border: 1px solid var(--line); border-radius: 11px; padding: 13px 13px 12px; box-shadow: var(--shadow); cursor: pointer; text-align: left; width: 100%; display: block; }
+  .lead-card:hover { border-color: #94a3b8; }
+  .lead-card:focus-visible { outline: 3px solid #fdba74; outline-offset: 2px; }
+  .lead-card.flag-call { border-color: #f87171; box-shadow: 0 0 0 1px #f87171, var(--shadow); background: #fffafa; }
+  .lead-card.flag-overdue { border-color: #fbbf24; box-shadow: 0 0 0 1px #fbbf24, var(--shadow); background: #fffdf5; }
+  .lc-name { font-weight: 700; color: var(--ink); font-size: 14.5px; line-height: 1.3; }
+  .lc-job { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .lc-meta { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-top: 10px; }
+  .lc-value { font-weight: 700; color: var(--ink); font-size: 14px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .lc-source { font-size: 12px; color: #475569; background: #f1f5f9; border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
+  .lc-flags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .lc-flags:empty { display: none; }
+  .lc-next { font-size: 12.5px; color: var(--muted); margin-top: 9px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lc-phone { font-size: 12.5px; color: #334155; margin-top: 3px; white-space: nowrap; }
+
+  .pill { display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; padding: 3px 9px; font-size: 12px; font-weight: 700; white-space: nowrap; line-height: 1.35; }
+  .pill-call { background: var(--red); color: #fff; }
+  .pill-overdue { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+  .pill-ok { background: var(--green-soft); color: var(--green); border: 1px solid var(--green-line); }
+
+  /* Table */
+  .table-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 700; padding: 14px 16px; border-bottom: 1px solid var(--line); background: #f8fafc; white-space: nowrap; }
+  td { padding: 14px 16px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  tr:last-child td { border-bottom: 0; }
+  tbody tr { cursor: pointer; }
+  tbody tr:hover { background: #f8fafc; }
+  tbody tr.flag-call { background: #fffafa; box-shadow: inset 4px 0 0 var(--red); }
+  tbody tr.flag-overdue { background: #fffdf5; box-shadow: inset 4px 0 0 #f59e0b; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 650; color: var(--ink); white-space: nowrap; }
+  th.num { text-align: right; }
+  td.nw, .td-name { white-space: nowrap; }
+  .td-name { font-weight: 700; color: var(--ink); }
+  .td-sub { color: var(--muted); font-size: 13px; }
+  .stage-pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 650; white-space: nowrap; background: #f1f5f9; color: #334155; border: 1px solid var(--line); }
+  .stage-pill.stage-Won { background: var(--green-soft); color: var(--green); border-color: var(--green-line); }
+  .stage-pill.stage-NewLead { background: var(--blue-soft); color: #1d4ed8; border-color: #bfdbfe; }
+  .flags-cell { display: flex; gap: 6px; flex-wrap: wrap; }
+
+  .empty-state { background: var(--card); border: 1.5px dashed var(--line-strong); border-radius: var(--radius); padding: 56px 24px; text-align: center; }
+  .empty-state h3 { margin: 0 0 8px; font-size: 19px; color: var(--ink); }
+  .empty-state p { margin: 0 0 22px; color: var(--muted); }
+  .empty-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+  /* Calculator */
+  .calc-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 22px; align-items: start; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 28px; box-shadow: var(--shadow); }
+  .panel h3 { margin: 0 0 6px; font-size: 18px; color: var(--ink); font-weight: 750; }
+  .panel .panel-sub { margin: 0 0 22px; color: var(--muted); font-size: 14px; }
+  .field { margin-bottom: 18px; }
+  .field label { display: block; font-size: 13.5px; font-weight: 650; color: #334155; margin-bottom: 7px; }
+  .input-wrap { position: relative; }
+  .input-wrap .affix { position: absolute; top: 50%; transform: translateY(-50%); color: var(--muted); font-weight: 600; font-size: 14.5px; pointer-events: none; }
+  .input-wrap .affix.pre { left: 13px; }
+  .input-wrap .affix.post { right: 13px; }
+  input[type="text"], input[type="tel"], input[type="number"], input[type="datetime-local"], select, textarea {
+    width: 100%; border: 1px solid var(--line-strong); border-radius: 10px; padding: 10px 13px; background: #fff; color: var(--ink); font-size: 15px; line-height: 1.4;
+  }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.15); }
+  .input-wrap.has-pre input { padding-left: 28px; }
+  .input-wrap.has-post input { padding-right: 32px; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .hint { font-size: 12.5px; color: var(--muted); margin-top: 5px; }
+
+  .result-hero { background: var(--navy); color: #fff; border-radius: var(--radius); padding: 26px 28px; }
+  .result-hero .rh-label { font-size: 13px; font-weight: 650; text-transform: uppercase; letter-spacing: 0.05em; color: #fdba74; white-space: nowrap; }
+  .result-hero .rh-value { font-size: 44px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.1; margin-top: 8px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .result-hero .rh-sub { margin-top: 8px; color: #cbd5e1; font-size: 14.5px; }
+  .result-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+  .mini { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow); }
+  .mini .m-label { font-size: 12.5px; font-weight: 650; color: var(--muted); white-space: nowrap; }
+  .mini .m-value { font-size: 22px; font-weight: 750; color: var(--ink); margin-top: 6px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .mini.gain .m-value { color: var(--green); }
+  .compare { margin-top: 18px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 28px; box-shadow: var(--shadow); }
+  .compare h3 { margin: 0 0 18px; font-size: 17px; color: var(--ink); }
+  .bar-row { margin-bottom: 16px; }
+  .bar-row:last-child { margin-bottom: 0; }
+  .bar-top { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; margin-bottom: 7px; }
+  .bar-top .b-label { font-weight: 650; color: #334155; white-space: nowrap; }
+  .bar-top .b-value { font-weight: 750; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .bar { height: 12px; background: #eef2f6; border-radius: 999px; overflow: hidden; }
+  .bar > i { display: block; height: 100%; border-radius: 999px; background: #94a3b8; transition: width .3s; }
+  .bar.fast > i { background: var(--green); }
+  .calc-note { margin-top: 18px; font-size: 14px; color: #334155; background: var(--brand-soft); border: 1px solid #fed7aa; border-radius: 12px; padding: 14px 18px; }
+
+  /* Drawer */
+  .overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 40; }
+  .overlay.open { opacity: 1; pointer-events: auto; }
+  .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: 560px; max-width: 100%; background: var(--card); z-index: 50; transform: translateX(100%); transition: transform .22s ease; display: flex; flex-direction: column; box-shadow: -12px 0 40px rgba(15, 23, 42, 0.18); }
+  .drawer.open { transform: translateX(0); }
+  .drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 28px; border-bottom: 1px solid var(--line); }
+  .drawer-head h2 { margin: 0; font-size: 19px; color: var(--ink); font-weight: 750; white-space: nowrap; }
+  .drawer-body { padding: 24px 28px 28px; overflow-y: auto; flex: 1; }
+  .drawer-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 16px 28px; border-top: 1px solid var(--line); background: #f8fafc; }
+  .drawer-foot .right { display: flex; gap: 10px; }
+  .icon-btn { border: 0; background: transparent; width: 36px; height: 36px; border-radius: 9px; display: grid; place-items: center; color: #475569; }
+  .icon-btn:hover { background: #f1f5f9; }
+  .icon-btn svg { width: 20px; height: 20px; }
+  .drawer-flags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .drawer-flags:empty { display: none; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 14px; }
+  .form-grid .full { grid-column: 1 / -1; }
+  .form-grid .field { margin-bottom: 0; }
+  textarea { min-height: 84px; resize: vertical; }
+  .req { color: var(--red); }
+  .err { color: var(--red); font-size: 12.5px; margin-top: 5px; display: none; }
+  .field.invalid .err { display: block; }
+  .field.invalid input { border-color: var(--red); }
+
+  .checklist { margin-top: 30px; border-top: 1px solid var(--line); padding-top: 24px; }
+  .checklist-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 6px; }
+  .checklist h3 { margin: 0; font-size: 17px; color: var(--ink); font-weight: 750; }
+  .check-progress { font-size: 13px; color: var(--muted); white-space: nowrap; font-weight: 600; }
+  .checklist > p { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+  .step { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; background: #fff; }
+  .step.done { background: #f8fafc; }
+  .step-top { display: flex; align-items: center; gap: 12px; }
+  .step-top input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--green); flex: none; cursor: pointer; margin: 0; }
+  .step-title { font-weight: 700; color: var(--ink); font-size: 14.5px; flex: 1; }
+  .step.done .step-title { color: var(--muted); text-decoration: line-through; }
+  .step-when { color: var(--brand-dark); white-space: nowrap; }
+  .step-script { margin: 10px 0 0 32px; font-size: 13.5px; color: #334155; background: #f8fafc; border: 1px solid var(--line); border-radius: 9px; padding: 10px 12px; white-space: pre-wrap; }
+  .step-actions { margin: 10px 0 0 32px; display: flex; gap: 8px; flex-wrap: wrap; }
+
+  /* Modal */
+  .modal { position: fixed; inset: 0; z-index: 60; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(15, 23, 42, 0.5); }
+  .modal.open { display: flex; }
+  .modal-card { background: var(--card); border-radius: 16px; width: 680px; max-width: 100%; max-height: calc(100vh - 48px); display: flex; flex-direction: column; box-shadow: 0 24px 60px rgba(15, 23, 42, 0.3); }
+  .modal-head { display: flex; align-items: center; justify-content: space-between; padding: 20px 26px; border-bottom: 1px solid var(--line); }
+  .modal-head h2 { margin: 0; font-size: 19px; color: var(--ink); font-weight: 750; }
+  .modal-body { padding: 22px 26px; overflow-y: auto; }
+  .modal-body ol { margin: 0 0 18px; padding-left: 22px; color: #334155; }
+  .modal-body li { margin-bottom: 6px; }
+  .modal-body p { margin: 0 0 14px; color: #334155; }
+  .prompt-box { width: 100%; min-height: 220px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; line-height: 1.5; background: #f8fafc; color: #1e293b; }
+  .modal-foot { display: flex; justify-content: flex-end; gap: 10px; padding: 16px 26px; border-top: 1px solid var(--line); background: #f8fafc; border-radius: 0 0 16px 16px; }
+
+  /* Toast */
+  .toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); background: var(--navy); color: #fff; padding: 11px 18px; border-radius: 10px; font-size: 14px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 80; white-space: nowrap; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.25); }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  footer { border-top: 1px solid var(--line); background: var(--card); }
+  .footer-inner { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-top: 20px; padding-bottom: 20px; font-size: 13.5px; color: var(--muted); }
+  footer a { color: var(--ink); font-weight: 650; text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  .hidden { display: none !important; }
+
+  /* Tablet */
+  @media (max-width: 1180px) {
+    .board { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 900px) {
+    .calc-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Mobile */
+  @media (max-width: 640px) {
+    .wrap { padding: 0 16px; }
+    .topbar-inner { flex-direction: column; align-items: stretch; gap: 14px; padding-top: 16px; padding-bottom: 16px; }
+    .brand p { font-size: 13px; }
+    .top-actions .btn { flex: 1; }
+    main { padding-top: 20px; padding-bottom: 40px; }
+    .controls { flex-direction: column; align-items: stretch; gap: 14px; margin-bottom: 22px; }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; }
+    .tab { padding: 9px 8px; font-size: 14px; }
+    .toolbar { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+    .toolbar .btn { padding: 8px 6px; font-size: 13px; }
+    .toolbar .btn:nth-child(1), .toolbar .btn:nth-child(2) { grid-column: span 3; }
+    .toolbar .btn:nth-child(n+3) { grid-column: span 2; }
+    .kpis { grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 28px; }
+    .kpi { padding: 14px 14px 13px 16px; }
+    .kpi-label { font-size: 11px; letter-spacing: 0.03em; }
+    .kpi-value { font-size: 26px; margin-top: 6px; }
+    .kpi-sub { font-size: 12px; margin-top: 4px; }
+    .section-head { margin-bottom: 16px; }
+    .section-head h2 { font-size: 20px; }
+    .board { grid-template-columns: 1fr; gap: 14px; }
+    .col { min-height: 0; }
+    .col:has(.col-empty) { display: none; }
+    .panel { padding: 20px 18px; }
+    .two-col { grid-template-columns: 1fr; gap: 0; }
+    .two-col .field { margin-bottom: 18px; }
+    .result-hero { padding: 22px 20px; }
+    .result-hero .rh-value { font-size: 36px; }
+    .result-grid { grid-template-columns: 1fr; gap: 10px; }
+    .mini { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; }
+    .mini .m-value { margin-top: 0; font-size: 20px; }
+    .compare { padding: 20px 18px; }
+    .drawer-head { padding: 16px 18px; }
+    .drawer-body { padding: 20px 18px 24px; }
+    .drawer-foot { padding: 14px 18px; }
+    .form-grid { grid-template-columns: 1fr; }
+    .step-script, .step-actions { margin-left: 0; }
+    .modal { padding: 12px; }
+    .modal-head, .modal-body { padding-left: 18px; padding-right: 18px; }
+    .modal-foot { padding: 14px 18px; }
+    .footer-inner { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ======================================================================
+     BUSINESS SETTINGS
+     The "Customize with AI" button asks ChatGPT, Claude, or Grok to edit the
+     values between the two markers below so the scripts sound like YOUR
+     business. You can also edit them by hand. Keep the quote marks.
+     ====================================================================== -->
+<script>
+/* === BUSINESS SETTINGS START === */
+const BUSINESS = {
+  businessName: "",
+  ownerName: "",
+  trade: "home service",
+  serviceArea: "",
+  averageJobValue: 4500
+};
+/* === BUSINESS SETTINGS END === */
+
+/* === FOLLOW-UP SCRIPTS START ===
+   Placeholders filled in automatically for each lead:
+   {first} = lead's first name, {job} = job or service, {owner} = owner name,
+   {business} = business name, {area} = service area.
+   "call" is what you say on the phone or leave as a voicemail.
+   "text" is the message you send.
+   === */
+const SCRIPTS = [
+  {
+    id: "m1",
+    when: "Min 1",
+    title: "Call + Text",
+    call: "Hi {first}, this is {owner} with {business}. I saw your request for {job} come in a minute ago. Do you have two minutes so I can ask a few quick questions and get you on the schedule?",
+    text: "Hi {first}, this is {owner} with {business}. I just tried calling about your {job} request. When is a good time to talk?"
+  },
+  {
+    id: "h4",
+    when: "Hour 4",
+    title: "Check-In Text",
+    text: "Hi {first}, it's {owner} from {business} again. Still happy to help with your {job}. Want me to send over a couple of time slots?"
+  },
+  {
+    id: "d2",
+    when: "Day 2",
+    title: "Call + Voicemail",
+    call: "Hi {first}, it's {owner} with {business} following up on your {job} request. I'll send you a quick text too. Call or text me back whenever works for you and we'll get you taken care of."
+  },
+  {
+    id: "d4",
+    when: "Day 4",
+    title: "Helpful Text",
+    text: "Hi {first}, quick tip while you plan your {job}: write down the top two things you want fixed or improved, and any good quote will cover both. Happy to walk you through it if that helps."
+  },
+  {
+    id: "d7",
+    when: "Day 7",
+    title: "Breakup Text",
+    text: "Hi {first}, I don't want to keep filling up your phone. Should I close out your {job} request for now? If you still need help, reply YES and I'll get right back to you."
+  }
+];
+/* === FOLLOW-UP SCRIPTS END === */
+</script>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      </div>
+      <div>
+        <h1>No More Sticky Notes</h1>
+        <p id="brandSub">Speed-to-Lead &amp; Follow-Up Tracker</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="btn" id="aiBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 17l.8 2.2L22 20l-2.2.8L19 23l-.8-2.2L16 20l2.2-.8z"/></svg>
+        Customize with AI
+      </button>
+      <button class="btn btn-primary" id="addLeadBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        Add Lead
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="controls">
+    <div class="tabs" role="tablist" aria-label="Views">
+      <button class="tab" role="tab" id="tabPipeline" aria-selected="true" aria-controls="viewPipeline" type="button">Pipeline</button>
+      <button class="tab" role="tab" id="tabCalc" aria-selected="false" aria-controls="viewCalc" type="button">Lead Math Calculator</button>
+    </div>
+    <div class="toolbar" id="dataControls">
+      <button class="btn" id="sampleBtn" type="button">Load Sample Leads</button>
+      <button class="btn" id="clearBtn" type="button">Clear All</button>
+      <button class="btn" id="csvBtn" type="button">Export CSV</button>
+      <button class="btn" id="backupBtn" type="button">Backup JSON</button>
+      <button class="btn" id="importBtn" type="button">Import JSON</button>
+      <input type="file" id="importFile" accept=".json,application/json" class="hidden">
+    </div>
+  </div>
+
+  <section class="kpis" aria-label="Pipeline summary">
+    <div class="kpi">
+      <div class="kpi-label">Active Leads</div>
+      <div class="kpi-value" id="kpiActive">0</div>
+      <div class="kpi-sub" id="kpiActiveSub">Open in your pipeline</div>
+    </div>
+    <div class="kpi alert">
+      <div class="kpi-label">Needs Fast Action</div>
+      <div class="kpi-value" id="kpiFast">0</div>
+      <div class="kpi-sub" id="kpiFastSub">Call now or overdue</div>
+    </div>
+    <div class="kpi money">
+      <div class="kpi-label">Pipeline Value</div>
+      <div class="kpi-value" id="kpiPipe">$0</div>
+      <div class="kpi-sub">Open leads, estimated</div>
+    </div>
+    <div class="kpi won">
+      <div class="kpi-label">Won Revenue</div>
+      <div class="kpi-value" id="kpiWon">$0</div>
+      <div class="kpi-sub" id="kpiWonSub">0 jobs won</div>
+    </div>
+  </section>
+
+  <!-- PIPELINE -->
+  <section id="viewPipeline" role="tabpanel" aria-labelledby="tabPipeline">
+    <div class="section-head">
+      <div>
+        <h2>Your Pipeline</h2>
+        <p>Open any lead to edit it and copy scripts.</p>
+      </div>
+      <div class="seg" role="group" aria-label="Pipeline layout">
+        <button type="button" id="viewCards" aria-pressed="true">Card View</button>
+        <button type="button" id="viewTable" aria-pressed="false">Table View</button>
+      </div>
+    </div>
+    <div class="legend">
+      <span><i class="dot red"></i>Call Now: new lead waiting over 5 minutes</span>
+      <span><i class="dot amber"></i>Overdue: follow-up time has passed</span>
+    </div>
+
+    <div id="emptyState" class="empty-state hidden">
+      <h3>No leads yet</h3>
+      <p>Add your first lead, or load five sample leads to see how the tracker works.</p>
+      <div class="empty-actions">
+        <button class="btn btn-primary" id="emptyAdd" type="button">Add Lead</button>
+        <button class="btn" id="emptySample" type="button">Load Sample Leads</button>
+      </div>
+    </div>
+
+    <div class="board" id="board"></div>
+
+    <div class="table-card hidden" id="tableWrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Lead</th>
+            <th>Job / Service</th>
+            <th>Source</th>
+            <th class="num">Est. Value</th>
+            <th>Stage</th>
+            <th>Next Follow-Up</th>
+            <th>Flags</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- CALCULATOR -->
+  <section id="viewCalc" role="tabpanel" aria-labelledby="tabCalc" class="hidden">
+    <div class="section-head">
+      <div>
+        <h2>Lead Math Calculator</h2>
+        <p>See what slow follow-up costs you.</p>
+      </div>
+    </div>
+    <div class="calc-grid">
+      <div class="panel">
+        <h3>Your Numbers</h3>
+        <p class="panel-sub">Type in your best estimates. Results update as you type.</p>
+        <div class="field">
+          <label for="cSpend">Monthly Ad Spend</label>
+          <div class="input-wrap has-pre"><span class="affix pre">$</span><input type="number" id="cSpend" min="0" step="50" inputmode="decimal"></div>
+        </div>
+        <div class="field">
+          <label for="cCpl">Cost Per Lead</label>
+          <div class="input-wrap has-pre"><span class="affix pre">$</span><input type="number" id="cCpl" min="0" step="1" inputmode="decimal"></div>
+        </div>
+        <div class="field">
+          <label for="cJob">Average Job Value</label>
+          <div class="input-wrap has-pre"><span class="affix pre">$</span><input type="number" id="cJob" min="0" step="50" inputmode="decimal"></div>
+        </div>
+        <div class="two-col">
+          <div class="field">
+            <label for="cNow">Current Close Rate</label>
+            <div class="input-wrap has-post"><span class="affix post">%</span><input type="number" id="cNow" min="0" max="100" step="1" inputmode="decimal"></div>
+            <div class="hint">Your close rate today.</div>
+          </div>
+          <div class="field">
+            <label for="cFast">Fast-Response Close&nbsp;Rate</label>
+            <div class="input-wrap has-post"><span class="affix post">%</span><input type="number" id="cFast" min="0" max="100" step="1" inputmode="decimal"></div>
+            <div class="hint">Your goal with 5-minute calls.</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="result-hero">
+          <div class="rh-label">Left on the Table Each Month</div>
+          <div class="rh-value" id="rMonth">$0</div>
+          <div class="rh-sub" id="rYear">$0 per year</div>
+        </div>
+        <div class="result-grid">
+          <div class="mini"><div class="m-label">Leads Per Month</div><div class="m-value" id="rLeads">0</div></div>
+          <div class="mini"><div class="m-label">Extra Jobs / Month</div><div class="m-value" id="rJobs">0</div></div>
+          <div class="mini gain"><div class="m-label">Left on Table / Year</div><div class="m-value" id="rAnnual">$0</div></div>
+        </div>
+        <div class="compare">
+          <h3>Monthly Revenue From Paid Leads</h3>
+          <div class="bar-row">
+            <div class="bar-top"><span class="b-label">Calling back late</span><span class="b-value" id="rRevNow">$0</span></div>
+            <div class="bar"><i id="barNow" style="width:0%"></i></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-top"><span class="b-label">Calling within 5 minutes</span><span class="b-value" id="rRevFast">$0</span></div>
+            <div class="bar fast"><i id="barFast" style="width:0%"></i></div>
+          </div>
+        </div>
+        <div class="calc-note" id="calcNote"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div>Your leads are saved on this device only.</div>
+    <div>A free tool from <a href="https://infernogrowth.com" target="_blank" rel="noopener">Rodney England, Inferno Growth</a></div>
+  </div>
+</footer>
+
+<!-- DRAWER -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+  <div class="drawer-head">
+    <h2 id="drawerTitle">Add Lead</h2>
+    <button class="icon-btn" id="drawerClose" type="button" aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body">
+    <div class="drawer-flags" id="drawerFlags"></div>
+    <form id="leadForm" novalidate>
+      <div class="form-grid">
+        <div class="field" id="fNameWrap">
+          <label for="fName">Name <span class="req">*</span></label>
+          <input type="text" id="fName" autocomplete="off" placeholder="First and last name">
+          <div class="err">Please enter the lead's name.</div>
+        </div>
+        <div class="field">
+          <label for="fPhone">Phone</label>
+          <input type="tel" id="fPhone" autocomplete="off" placeholder="(555) 555-0123">
+        </div>
+        <div class="field">
+          <label for="fJob">Job / Service</label>
+          <input type="text" id="fJob" autocomplete="off" placeholder="e.g. Furnace replacement">
+        </div>
+        <div class="field">
+          <label for="fSource">Source</label>
+          <select id="fSource">
+            <option>Paid Ad</option>
+            <option>Website</option>
+            <option>Referral</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fValue">Estimated Value ($)</label>
+          <div class="input-wrap has-pre"><span class="affix pre">$</span><input type="number" id="fValue" min="0" step="50" inputmode="decimal" placeholder="0"></div>
+        </div>
+        <div class="field">
+          <label for="fStage">Stage</label>
+          <select id="fStage"></select>
+        </div>
+        <div class="field full">
+          <label for="fNext">Next Follow-Up Date</label>
+          <input type="datetime-local" id="fNext">
+        </div>
+        <div class="field full">
+          <label for="fNotes">Notes</label>
+          <textarea id="fNotes" placeholder="What they need, best time to call, anything to remember"></textarea>
+        </div>
+      </div>
+    </form>
+
+    <div class="checklist" id="checklist">
+      <div class="checklist-head">
+        <h3>7-Day Cold-Lead Follow-Up</h3>
+        <span class="check-progress" id="checkProgress">0 of 5 done</span>
+      </div>
+      <p>Check off each step as you do it. Every script is filled in with this lead's name and job.</p>
+      <div id="steps"></div>
+    </div>
+  </div>
+  <div class="drawer-foot">
+    <button class="btn btn-danger" id="deleteBtn" type="button">Delete Lead</button>
+    <div class="right">
+      <button class="btn" id="cancelBtn" type="button">Cancel</button>
+      <button class="btn btn-primary" id="saveBtn" type="button">Save Lead</button>
+    </div>
+  </div>
+</aside>
+
+<!-- AI MODAL -->
+<div class="modal" id="aiModal" role="dialog" aria-modal="true" aria-labelledby="aiTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 id="aiTitle">Customize with AI</h2>
+      <button class="icon-btn" id="aiClose" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p>Have ChatGPT, Claude, or Grok tailor this tracker and its scripts to your business in about 2 minutes. No coding needed.</p>
+      <ol>
+        <li>Click <strong>Copy AI Setup Prompt</strong> below.</li>
+        <li>Open ChatGPT, Claude, or Grok. Attach <strong>index.html</strong> or paste the repo link.</li>
+        <li>Paste the prompt, answer 5 questions, and save the new file.</li>
+      </ol>
+      <label for="aiPrompt" class="nowrap" style="display:block;font-weight:650;font-size:13.5px;margin-bottom:7px;color:#334155;">AI Setup Prompt</label>
+      <textarea class="prompt-box" id="aiPrompt" readonly></textarea>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" id="aiCloseBtn" type="button">Close</button>
+      <button class="btn btn-dark" id="aiCopyBtn" type="button">Copy AI Setup Prompt</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var STAGES = ["New Lead", "Contacted", "Quoted", "Follow-Up", "Won", "Lost"];
+  var CLOSED = ["Won", "Lost"];
+  var SOURCES = ["Paid Ad", "Website", "Referral", "Other"];
+  var KEY = "noMoreStickyNotes.v1";
+  var CALL_NOW_MS = 5 * 60 * 1000;
+
+  var AI_PROMPT = [
+    "Hi! I'm a small business owner and I'm not technical. I have a free lead tracker called \"No More Sticky Notes\" (a single file named index.html). I want you to customize it for MY business. Please do not use coding jargon.",
+    "",
+    "STEP 1. Ask me these 5 questions in one message, then wait for my answers:",
+    "1. What trade or service do you sell? (for example HVAC, roofing, plumbing, lawn care)",
+    "2. What city or area do you serve?",
+    "3. What is your average job value in dollars?",
+    "4. What is your name and your company name?",
+    "5. How do you get most of your leads today? (paid ads, website, referrals, other)",
+    "",
+    "STEP 2. After I answer, customize the tracker:",
+    "- If I attached index.html, use that file. If I only gave a link, open it or ask me to attach the file.",
+    "- In index.html, find the block between \"BUSINESS SETTINGS START\" and \"BUSINESS SETTINGS END\" and fill in businessName, ownerName, trade, serviceArea, and averageJobValue with my answers.",
+    "- Find the block between \"FOLLOW-UP SCRIPTS START\" and \"FOLLOW-UP SCRIPTS END\" and rewrite the 7-day cold-lead call, voicemail, and text scripts so they sound natural for my trade and area. Keep the placeholders {first}, {job}, {owner}, {business}, and {area}. Keep all 5 steps: Min 1 Call + Text, Hour 4 Check-In Text, Day 2 Call + Voicemail, Day 4 Helpful Text, Day 7 Breakup Text. Keep texts short and friendly, with no pushy sales language.",
+    "- If my sales process uses different steps, you may rename the pipeline stages in the STAGES list, but keep exactly 6 stages and keep the first stage named \"New Lead\" and keep \"Won\" and \"Lost\", because the speed-to-lead alerts depend on them.",
+    "- Update the sample leads in the SAMPLE_LEADS list so the names, jobs, and values look like real jobs in my trade.",
+    "- Update the Lead Math Calculator defaults (monthly ad spend, cost per lead, average job value, close rates) to realistic numbers for my trade.",
+    "- Do not add outside links, fonts, or scripts. The file must keep working offline with a double-click. Do not change anything else.",
+    "",
+    "STEP 3. Give me:",
+    "1. The full customized index.html as a downloadable file (preferred) or in one code block.",
+    "2. A short custom 7-day follow-up playbook for my business with the same scripts written out.",
+    "3. These 3 plain-English steps for saving and opening it:",
+    "   Step 1: Download the customized index.html file the AI gave you (on a phone, tap the file and choose Save or Download).",
+    "   Step 2: Find it in your Downloads folder.",
+    "   Step 3: Double-click it on a computer, or tap it on a phone and open it in your browser. It works offline and saves your leads on that device."
+  ].join("\n");
+
+  // ---------- State ----------
+  var state = load() || { leads: [], calc: null, view: "cards", seeded: false };
+  var editingId = null;
+  var draftChecklist = {};
+  var lastFocus = null;
+
+  function uid() { return "l" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return null;
+      var data = JSON.parse(raw);
+      if (!data || !Array.isArray(data.leads)) return null;
+      data.leads = data.leads.map(normalizeLead).filter(Boolean);
+      return data;
+    } catch (e) { return null; }
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); }
+    catch (e) { toast("Could not save. Your browser may be blocking storage."); }
+  }
+
+  function normalizeLead(l) {
+    if (!l || typeof l !== "object") return null;
+    var stage = STAGES.indexOf(l.stage) >= 0 ? l.stage : "New Lead";
+    var checklist = {};
+    SCRIPTS.forEach(function (s) { checklist[s.id] = !!(l.checklist && l.checklist[s.id]); });
+    return {
+      id: typeof l.id === "string" && l.id ? l.id : uid(),
+      name: String(l.name || "").trim(),
+      phone: String(l.phone || ""),
+      job: String(l.job || ""),
+      source: SOURCES.indexOf(l.source) >= 0 ? l.source : "Other",
+      value: Math.max(0, Number(l.value) || 0),
+      stage: stage,
+      nextFollowUp: l.nextFollowUp ? String(l.nextFollowUp) : "",
+      notes: String(l.notes || ""),
+      createdAt: l.createdAt && !isNaN(new Date(l.createdAt).getTime()) ? new Date(l.createdAt).toISOString() : new Date().toISOString(),
+      checklist: checklist
+    };
+  }
+
+  // ---------- Sample leads (relative to "now" so flags show right away) ----------
+  /* === SAMPLE LEADS START === */
+  var SAMPLE_LEADS = [
+    { name: "Marcus Reed",   phone: "(555) 014-2287", job: "Furnace replacement",   source: "Paid Ad",  value: 7800, stage: "New Lead",  createdMinsAgo: 14,   nextInHours: 0.1,  notes: "Came in from the Facebook ad. Old furnace stopped heating last night." },
+    { name: "Tanya Alvarez", phone: "(555) 019-6634", job: "Roof leak repair",      source: "Website",  value: 4200, stage: "New Lead",  createdMinsAgo: 2,    nextInHours: 0.05, notes: "Filled out the website form. Leak over the garage after the storm." },
+    { name: "Derek Lawson",  phone: "(555) 017-4410", job: "Water heater install",  source: "Paid Ad",  value: 2600, stage: "Contacted", createdMinsAgo: 1560, nextInHours: -20,  notes: "Talked yesterday. Wants a 50-gallon tank quote. Said he'd decide by today." },
+    { name: "Priya Shah",    phone: "(555) 012-9085", job: "Panel upgrade", source: "Referral", value: 3900, stage: "Quoted", createdMinsAgo: 5760, nextInHours: 26,   notes: "Referred by a neighbor. Sent quote for 200-amp panel upgrade." },
+    { name: "Glen Harper",   phone: "(555) 016-3372", job: "Camera install", source: "Paid Ad", value: 5400, stage: "Won",      createdMinsAgo: 8640, nextInHours: null, notes: "Wanted 6 outdoor cameras for his shop. Signed and scheduled." }
+  ];
+  /* === SAMPLE LEADS END === */
+
+  function buildSamples() {
+    var now = Date.now();
+    return SAMPLE_LEADS.map(function (s) {
+      var checklist = {};
+      var doneCount = s.stage === "New Lead" ? 0 : s.stage === "Contacted" ? 1 : s.stage === "Quoted" ? 3 : s.stage === "Follow-Up" ? 2 : 5;
+      SCRIPTS.forEach(function (st, i) { checklist[st.id] = i < doneCount; });
+      return normalizeLead({
+        id: uid(), name: s.name, phone: s.phone, job: s.job, source: s.source, value: s.value, stage: s.stage,
+        createdAt: new Date(now - s.createdMinsAgo * 60000).toISOString(),
+        nextFollowUp: s.nextInHours === null ? "" : toLocalInput(new Date(now + s.nextInHours * 3600000)),
+        notes: s.notes, checklist: checklist
+      });
+    });
+  }
+
+  // ---------- Helpers ----------
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function money(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function toLocalInput(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + "T" + pad(d.getHours()) + ":" + pad(d.getMinutes()); }
+  function parseLocal(s) { if (!s) return null; var d = new Date(s); return isNaN(d.getTime()) ? null : d; }
+  function stageClass(stage) { return "stage-" + stage.replace(/[^A-Za-z]/g, ""); }
+  function firstName(name) { return (name || "").trim().split(/\s+/)[0] || "there"; }
+
+  function fmtWhen(s) {
+    var d = parseLocal(s);
+    if (!d) return "No follow-up set";
+    var now = new Date();
+    var day = function (x) { return new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime(); };
+    var diffDays = Math.round((day(d) - day(now)) / 86400000);
+    var time = d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+    if (diffDays === 0) return "Today, " + time;
+    if (diffDays === 1) return "Tomorrow, " + time;
+    if (diffDays === -1) return "Yesterday, " + time;
+    return d.toLocaleDateString("en-US", { month: "short", day: "numeric" }) + ", " + time;
+  }
+  function ageText(iso) {
+    var mins = Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 60000));
+    if (mins < 60) return mins + " min ago";
+    var hrs = Math.floor(mins / 60);
+    if (hrs < 24) return hrs + (hrs === 1 ? " hr ago" : " hrs ago");
+    var days = Math.floor(hrs / 24);
+    return days + (days === 1 ? " day ago" : " days ago");
+  }
+
+  function flagsFor(lead) {
+    var f = { callNow: false, overdue: false };
+    if (CLOSED.indexOf(lead.stage) >= 0) return f;
+    var created = new Date(lead.createdAt).getTime();
+    if (lead.stage === "New Lead" && Date.now() - created > CALL_NOW_MS) f.callNow = true;
+    var next = parseLocal(lead.nextFollowUp);
+    if (next && next.getTime() < Date.now()) f.overdue = true;
+    return f;
+  }
+  function flagPills(f) {
+    var html = "";
+    if (f.callNow) html += '<span class="pill pill-call">Call Now</span>';
+    if (f.overdue) html += '<span class="pill pill-overdue">Overdue</span>';
+    return html;
+  }
+  function flagClass(f) { return f.callNow ? " flag-call" : f.overdue ? " flag-overdue" : ""; }
+
+  var toastTimer;
+  function toast(msg) {
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2400);
+  }
+
+  function copyText(text) {
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.top = "0"; ta.style.left = "0"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return fallback(); });
+    }
+    return Promise.resolve(fallback());
+  }
+
+  function download(filename, text, type) {
+    var blob = new Blob([text], { type: type });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+  function stamp() { var d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+
+  // ---------- Scripts ----------
+  function fillScript(tpl, lead) {
+    var owner = (BUSINESS.ownerName || "").trim();
+    var business = (BUSINESS.businessName || "").trim();
+    var job = (lead.job || "").trim().toLowerCase() || "project";
+    var out = tpl
+      .replace(/\{first\}/g, firstName(lead.name))
+      .replace(/\{job\}/g, job)
+      .replace(/\{business\}/g, business || "our team")
+      .replace(/\{area\}/g, (BUSINESS.serviceArea || "").trim() || "your area");
+    if (owner) out = out.replace(/\{owner\}/g, owner);
+    else out = out.replace(/\{owner\} from /g, "").replace(/it's \{owner\} with /g, "it's ").replace(/it's \{owner\} from /g, "it's ").replace(/this is \{owner\} with /g, "this is ").replace(/\{owner\}/g, business || "your local team");
+    return out.charAt(0).toUpperCase() + out.slice(1);
+  }
+  function scriptText(step, lead) {
+    var parts = [];
+    if (step.call) parts.push((step.id === "d2" ? "Voicemail: " : "Call: ") + fillScript(step.call, lead));
+    if (step.text) parts.push("Text: " + fillScript(step.text, lead));
+    return parts.join("\n\n");
+  }
+
+  // ---------- Render ----------
+  function renderKpis() {
+    var active = state.leads.filter(function (l) { return CLOSED.indexOf(l.stage) < 0; });
+    var won = state.leads.filter(function (l) { return l.stage === "Won"; });
+    var fast = state.leads.filter(function (l) { var f = flagsFor(l); return f.callNow || f.overdue; });
+    var callNow = state.leads.filter(function (l) { return flagsFor(l).callNow; }).length;
+    $("kpiActive").textContent = active.length;
+    $("kpiFast").textContent = fast.length;
+    $("kpiFastSub").textContent = fast.length ? callNow + " to call now" : "All caught up";
+    $("kpiPipe").textContent = money(active.reduce(function (s, l) { return s + l.value; }, 0));
+    $("kpiWon").textContent = money(won.reduce(function (s, l) { return s + l.value; }, 0));
+    $("kpiWonSub").textContent = won.length + (won.length === 1 ? " job won" : " jobs won");
+  }
+
+  function renderBoard() {
+    var board = $("board");
+    board.innerHTML = STAGES.map(function (stage) {
+      var leads = state.leads.filter(function (l) { return l.stage === stage; });
+      var cards = leads.map(function (l) {
+        var f = flagsFor(l);
+        var nextLine = CLOSED.indexOf(l.stage) >= 0 ? "Added " + ageText(l.createdAt) : (l.nextFollowUp ? "Next: " + fmtWhen(l.nextFollowUp) : "Added " + ageText(l.createdAt));
+        return '<button type="button" class="lead-card' + flagClass(f) + '" data-id="' + esc(l.id) + '">' +
+          '<div class="lc-name">' + esc(l.name) + '</div>' +
+          '<div class="lc-job">' + esc(l.job || "No job listed") + '</div>' +
+          '<div class="lc-meta"><span class="lc-value">' + money(l.value) + '</span><span class="lc-source">' + esc(l.source) + '</span></div>' +
+          '<div class="lc-flags">' + flagPills(f) + '</div>' +
+          '<div class="lc-next">' + esc(nextLine) + '</div>' +
+          '</button>';
+      }).join("");
+      if (!leads.length) cards = '<div class="col-empty">No leads</div>';
+      return '<div class="col ' + stageClass(stage) + '">' +
+        '<div class="col-head"><span class="col-title"><i class="stage-dot"></i>' + esc(stage) + '</span><span class="col-count">' + leads.length + '</span></div>' +
+        '<div class="col-body">' + cards + '</div></div>';
+    }).join("");
+  }
+
+  function renderTable() {
+    var order = {};
+    STAGES.forEach(function (s, i) { order[s] = i; });
+    var leads = state.leads.slice().sort(function (a, b) {
+      var fa = flagsFor(a), fb = flagsFor(b);
+      var sa = fa.callNow ? 0 : fa.overdue ? 1 : 2, sb = fb.callNow ? 0 : fb.overdue ? 1 : 2;
+      if (sa !== sb) return sa - sb;
+      return order[a.stage] - order[b.stage];
+    });
+    $("tableBody").innerHTML = leads.map(function (l) {
+      var f = flagsFor(l);
+      var pills = flagPills(f) || (CLOSED.indexOf(l.stage) >= 0 ? '<span class="td-sub">Closed</span>' : '<span class="pill pill-ok">On Track</span>');
+      return '<tr class="' + flagClass(f).trim() + '" data-id="' + esc(l.id) + '">' +
+        '<td class="td-name">' + esc(l.name) + '<div class="td-sub">' + esc(l.phone) + '</div></td>' +
+        '<td class="nw">' + esc(l.job) + '</td>' +
+        '<td class="nw">' + esc(l.source) + '</td>' +
+        '<td class="num">' + money(l.value) + '</td>' +
+        '<td><span class="stage-pill ' + stageClass(l.stage) + '">' + esc(l.stage) + '</span></td>' +
+        '<td class="nw">' + esc(CLOSED.indexOf(l.stage) >= 0 ? "None" : fmtWhen(l.nextFollowUp)) + '</td>' +
+        '<td><div class="flags-cell">' + pills + '</div></td>' +
+        '</tr>';
+    }).join("");
+  }
+
+  function renderPipeline() {
+    var empty = state.leads.length === 0;
+    $("emptyState").classList.toggle("hidden", !empty);
+    var table = state.view === "table";
+    $("board").classList.toggle("hidden", empty || table);
+    $("tableWrap").classList.toggle("hidden", empty || !table);
+    $("viewCards").setAttribute("aria-pressed", String(!table));
+    $("viewTable").setAttribute("aria-pressed", String(table));
+    renderBoard();
+    renderTable();
+  }
+
+  function render() { renderKpis(); renderPipeline(); renderCalc(); }
+
+  // ---------- Calculator ----------
+  var CALC_DEFAULTS = { spend: 3000, cpl: 75, job: Number(BUSINESS.averageJobValue) || 4500, now: 15, fast: 30 };
+  function calcValues() {
+    return {
+      spend: Math.max(0, Number($("cSpend").value) || 0),
+      cpl: Math.max(0, Number($("cCpl").value) || 0),
+      job: Math.max(0, Number($("cJob").value) || 0),
+      now: Math.min(100, Math.max(0, Number($("cNow").value) || 0)),
+      fast: Math.min(100, Math.max(0, Number($("cFast").value) || 0))
+    };
+  }
+  function renderCalc() {
+    var v = calcValues();
+    var leads = v.cpl > 0 ? v.spend / v.cpl : 0;
+    var revNow = leads * (v.now / 100) * v.job;
+    var revFast = leads * (v.fast / 100) * v.job;
+    var diff = revFast - revNow;
+    var jobsDiff = leads * ((v.fast - v.now) / 100);
+    $("rMonth").textContent = money(Math.max(0, diff));
+    $("rYear").textContent = money(Math.max(0, diff) * 12) + " per year";
+    $("rAnnual").textContent = money(Math.max(0, diff) * 12);
+    $("rLeads").textContent = (Math.round(leads * 10) / 10).toLocaleString("en-US");
+    $("rJobs").textContent = (Math.round(Math.max(0, jobsDiff) * 10) / 10).toLocaleString("en-US");
+    $("rRevNow").textContent = money(revNow);
+    $("rRevFast").textContent = money(revFast);
+    var max = Math.max(revNow, revFast, 1);
+    $("barNow").style.width = (revNow / max * 100) + "%";
+    $("barFast").style.width = (revFast / max * 100) + "%";
+    var note = $("calcNote");
+    if (v.cpl <= 0) note.textContent = "Enter a cost per lead above $0 to see your numbers.";
+    else if (diff > 0) note.textContent = "You pay " + money(v.spend) + " a month for about " + (Math.round(leads * 10) / 10) + " leads. Calling each one within 5 minutes and following up for 7 days could turn that same spend into " + money(diff) + " more revenue every month. The leads are not the problem. The follow-up is.";
+    else note.textContent = "Your fast-response close rate is not higher than your current close rate, so there is no gap to close here. Set the fast-response rate to what you could close if every lead got a call within 5 minutes.";
+  }
+  function initCalc() {
+    var c = state.calc || CALC_DEFAULTS;
+    $("cSpend").value = c.spend; $("cCpl").value = c.cpl; $("cJob").value = c.job; $("cNow").value = c.now; $("cFast").value = c.fast;
+    ["cSpend", "cCpl", "cJob", "cNow", "cFast"].forEach(function (id) {
+      $(id).addEventListener("input", function () { state.calc = calcValues(); save(); renderCalc(); });
+    });
+  }
+
+  // ---------- Tabs & views ----------
+  function showTab(which) {
+    var pipe = which === "pipeline";
+    $("tabPipeline").setAttribute("aria-selected", String(pipe));
+    $("tabCalc").setAttribute("aria-selected", String(!pipe));
+    $("viewPipeline").classList.toggle("hidden", !pipe);
+    $("viewCalc").classList.toggle("hidden", pipe);
+  }
+  $("tabPipeline").addEventListener("click", function () { showTab("pipeline"); });
+  $("tabCalc").addEventListener("click", function () { showTab("calc"); });
+  $("viewCards").addEventListener("click", function () { state.view = "cards"; save(); renderPipeline(); });
+  $("viewTable").addEventListener("click", function () { state.view = "table"; save(); renderPipeline(); });
+
+  // ---------- Drawer ----------
+  function fillStageSelect() {
+    $("fStage").innerHTML = STAGES.map(function (s) { return '<option>' + esc(s) + '</option>'; }).join("");
+  }
+
+  function openDrawer(id) {
+    lastFocus = document.activeElement;
+    editingId = id || null;
+    var lead = id ? state.leads.filter(function (l) { return l.id === id; })[0] : null;
+    $("drawerTitle").textContent = lead ? "Edit Lead" : "Add Lead";
+    $("deleteBtn").classList.toggle("hidden", !lead);
+    $("fNameWrap").classList.remove("invalid");
+    $("fName").value = lead ? lead.name : "";
+    $("fPhone").value = lead ? lead.phone : "";
+    $("fJob").value = lead ? lead.job : "";
+    $("fSource").value = lead ? lead.source : "Paid Ad";
+    $("fValue").value = lead ? lead.value : (Number(BUSINESS.averageJobValue) || "");
+    $("fStage").value = lead ? lead.stage : "New Lead";
+    $("fNext").value = lead ? lead.nextFollowUp : toLocalInput(new Date(Date.now() + 4 * 3600000));
+    $("fNotes").value = lead ? lead.notes : "";
+    draftChecklist = {};
+    SCRIPTS.forEach(function (s) { draftChecklist[s.id] = lead ? !!lead.checklist[s.id] : false; });
+    renderDrawerFlags(lead);
+    renderSteps();
+    $("overlay").classList.add("open");
+    $("drawer").classList.add("open");
+    $("drawer").setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    setTimeout(function () { $("fName").focus(); }, 240);
+  }
+  function closeDrawer() {
+    $("overlay").classList.remove("open");
+    $("drawer").classList.remove("open");
+    $("drawer").setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  function drawerLeadPreview() {
+    var existing = editingId ? state.leads.filter(function (l) { return l.id === editingId; })[0] : null;
+    return {
+      name: $("fName").value, job: $("fJob").value, stage: $("fStage").value,
+      nextFollowUp: $("fNext").value,
+      createdAt: existing ? existing.createdAt : new Date().toISOString()
+    };
+  }
+  function renderDrawerFlags(lead) {
+    var box = $("drawerFlags");
+    if (!lead) { box.innerHTML = ""; return; }
+    var f = flagsFor(lead);
+    var html = flagPills(f);
+    if (lead.stage === "New Lead") html += '<span class="pill" style="background:#f1f5f9;color:#334155;border:1px solid #e2e8f0;">Arrived ' + esc(ageText(lead.createdAt)) + '</span>';
+    box.innerHTML = html;
+  }
+  function renderSteps() {
+    var lead = drawerLeadPreview();
+    var done = 0;
+    $("steps").innerHTML = SCRIPTS.map(function (s, i) {
+      var checked = !!draftChecklist[s.id];
+      if (checked) done++;
+      return '<div class="step' + (checked ? " done" : "") + '">' +
+        '<div class="step-top">' +
+        '<input type="checkbox" id="chk_' + s.id + '" data-step="' + s.id + '"' + (checked ? " checked" : "") + ' aria-label="Mark ' + esc(s.when + ": " + s.title) + ' done">' +
+        '<label class="step-title" for="chk_' + s.id + '"><span class="step-when">' + esc(s.when) + ':</span> ' + esc(s.title) + '</label>' +
+        '</div>' +
+        '<div class="step-script" data-script="' + s.id + '">' + esc(scriptText(s, lead)) + '</div>' +
+        '<div class="step-actions"><button type="button" class="btn btn-sm" data-copy="' + s.id + '">Copy Script</button></div>' +
+        '</div>';
+    }).join("");
+    $("checkProgress").textContent = done + " of " + SCRIPTS.length + " done";
+  }
+  function refreshScriptTexts() {
+    var lead = drawerLeadPreview();
+    SCRIPTS.forEach(function (s) {
+      var el = document.querySelector('[data-script="' + s.id + '"]');
+      if (el) el.textContent = scriptText(s, lead);
+    });
+  }
+
+  $("steps").addEventListener("change", function (e) {
+    var id = e.target.getAttribute("data-step");
+    if (!id) return;
+    draftChecklist[id] = e.target.checked;
+    var step = e.target.closest(".step");
+    if (step) step.classList.toggle("done", e.target.checked);
+    var done = SCRIPTS.filter(function (s) { return draftChecklist[s.id]; }).length;
+    $("checkProgress").textContent = done + " of " + SCRIPTS.length + " done";
+  });
+  $("steps").addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-copy]");
+    if (!btn) return;
+    var id = btn.getAttribute("data-copy");
+    var step = SCRIPTS.filter(function (s) { return s.id === id; })[0];
+    var text = scriptText(step, drawerLeadPreview());
+    copyText(text).then(function (ok) { toast(ok ? "Script copied" : "Copy failed. Select the script text and copy it."); });
+  });
+  ["fName", "fJob"].forEach(function (id) { $(id).addEventListener("input", refreshScriptTexts); });
+
+  function saveLead() {
+    var name = $("fName").value.trim();
+    if (!name) { $("fNameWrap").classList.add("invalid"); $("fName").focus(); return; }
+    var existing = editingId ? state.leads.filter(function (l) { return l.id === editingId; })[0] : null;
+    var lead = normalizeLead({
+      id: existing ? existing.id : uid(),
+      name: name,
+      phone: $("fPhone").value.trim(),
+      job: $("fJob").value.trim(),
+      source: $("fSource").value,
+      value: $("fValue").value,
+      stage: $("fStage").value,
+      nextFollowUp: $("fNext").value,
+      notes: $("fNotes").value.trim(),
+      createdAt: existing ? existing.createdAt : new Date().toISOString(),
+      checklist: draftChecklist
+    });
+    if (existing) state.leads = state.leads.map(function (l) { return l.id === existing.id ? lead : l; });
+    else state.leads.push(lead);
+    save(); render(); closeDrawer();
+    toast(existing ? "Lead updated" : "Lead added");
+  }
+  function deleteLead() {
+    if (!editingId) return;
+    var lead = state.leads.filter(function (l) { return l.id === editingId; })[0];
+    if (!lead) return;
+    if (!window.confirm("Delete " + lead.name + "? This cannot be undone.")) return;
+    state.leads = state.leads.filter(function (l) { return l.id !== editingId; });
+    save(); render(); closeDrawer();
+    toast("Lead deleted");
+  }
+
+  $("addLeadBtn").addEventListener("click", function () { openDrawer(null); });
+  $("emptyAdd").addEventListener("click", function () { openDrawer(null); });
+  $("drawerClose").addEventListener("click", closeDrawer);
+  $("cancelBtn").addEventListener("click", closeDrawer);
+  $("overlay").addEventListener("click", closeDrawer);
+  $("saveBtn").addEventListener("click", saveLead);
+  $("deleteBtn").addEventListener("click", deleteLead);
+  $("leadForm").addEventListener("submit", function (e) { e.preventDefault(); saveLead(); });
+  $("leadForm").addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.tagName !== "TEXTAREA") { e.preventDefault(); saveLead(); } });
+
+  function onLeadClick(e) {
+    var el = e.target.closest("[data-id]");
+    if (el) openDrawer(el.getAttribute("data-id"));
+  }
+  $("board").addEventListener("click", onLeadClick);
+  $("tableBody").addEventListener("click", onLeadClick);
+
+  // ---------- Data controls ----------
+  function loadSamples(confirmFirst) {
+    if (confirmFirst && state.leads.length && !window.confirm("Replace your current leads with the sample leads?")) return;
+    state.leads = buildSamples();
+    state.seeded = true;
+    save(); render();
+    toast("Sample leads loaded");
+  }
+  $("sampleBtn").addEventListener("click", function () { loadSamples(true); });
+  $("emptySample").addEventListener("click", function () { loadSamples(false); });
+  $("clearBtn").addEventListener("click", function () {
+    if (!state.leads.length) { toast("There are no leads to clear"); return; }
+    if (!window.confirm("Clear all leads? Export a backup first if you want to keep them.")) return;
+    state.leads = [];
+    state.seeded = true;
+    save(); render();
+    toast("All leads cleared");
+  });
+  function csvCell(v) { v = String(v == null ? "" : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+  $("csvBtn").addEventListener("click", function () {
+    var head = ["Name", "Phone", "Job / Service", "Source", "Estimated Value", "Stage", "Next Follow-Up", "Notes", "Created", "Follow-Up Steps Done"];
+    var rows = state.leads.map(function (l) {
+      var done = SCRIPTS.filter(function (s) { return l.checklist[s.id]; }).length;
+      return [l.name, l.phone, l.job, l.source, l.value, l.stage, l.nextFollowUp ? l.nextFollowUp.replace("T", " ") : "", l.notes, l.createdAt, done + " of " + SCRIPTS.length].map(csvCell).join(",");
+    });
+    download("leads-" + stamp() + ".csv", [head.join(",")].concat(rows).join("\n"), "text/csv;charset=utf-8");
+    toast("CSV exported");
+  });
+  $("backupBtn").addEventListener("click", function () {
+    download("sticky-notes-backup-" + stamp() + ".json", JSON.stringify({ app: "no-more-sticky-notes", version: 1, exportedAt: new Date().toISOString(), leads: state.leads, calc: state.calc }, null, 2), "application/json");
+    toast("Backup saved");
+  });
+  $("importBtn").addEventListener("click", function () { $("importFile").click(); });
+  $("importFile").addEventListener("change", function (e) {
+    var file = e.target.files && e.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var data = JSON.parse(String(reader.result));
+        var leads = Array.isArray(data) ? data : data && Array.isArray(data.leads) ? data.leads : null;
+        if (!leads) throw new Error("bad");
+        if (state.leads.length && !window.confirm("Import " + leads.length + " leads and replace your current leads?")) return;
+        state.leads = leads.map(normalizeLead).filter(function (l) { return l && l.name; });
+        if (data && data.calc) state.calc = data.calc;
+        state.seeded = true;
+        save();
+        if (state.calc) { $("cSpend").value = state.calc.spend; $("cCpl").value = state.calc.cpl; $("cJob").value = state.calc.job; $("cNow").value = state.calc.now; $("cFast").value = state.calc.fast; }
+        render();
+        toast("Imported " + state.leads.length + " leads");
+      } catch (err) {
+        toast("That file is not a valid backup");
+      }
+      $("importFile").value = "";
+    };
+    reader.readAsText(file);
+  });
+
+  // ---------- AI modal ----------
+  function openAi() {
+    lastFocus = document.activeElement;
+    $("aiPrompt").value = AI_PROMPT;
+    $("aiModal").classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+  function closeAi() {
+    $("aiModal").classList.remove("open");
+    document.body.style.overflow = "";
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  $("aiBtn").addEventListener("click", openAi);
+  $("aiClose").addEventListener("click", closeAi);
+  $("aiCloseBtn").addEventListener("click", closeAi);
+  $("aiModal").addEventListener("click", function (e) { if (e.target === $("aiModal")) closeAi(); });
+  $("aiCopyBtn").addEventListener("click", function () {
+    copyText(AI_PROMPT).then(function (ok) {
+      if (ok) toast("AI setup prompt copied");
+      else { $("aiPrompt").focus(); $("aiPrompt").select(); toast("Press Ctrl+C or long-press to copy"); }
+    });
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    if ($("aiModal").classList.contains("open")) closeAi();
+    else if ($("drawer").classList.contains("open")) closeDrawer();
+  });
+
+  // ---------- Init ----------
+  fillStageSelect();
+  if (BUSINESS.businessName) {
+    $("brandSub").textContent = BUSINESS.businessName + " Lead Tracker";
+  }
+  if (!load() && !state.seeded) {
+    // First visit: show sample leads so the tracker looks alive right away.
+    state.leads = buildSamples();
+    state.seeded = true;
+    save();
+  }
+  initCalc();
+  render();
+  setInterval(function () { renderKpis(); renderPipeline(); }, 30000);
+})();
+</script>
+</body>
+</html>
