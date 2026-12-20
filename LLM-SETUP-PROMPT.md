@@ -1,4 +1,4 @@
-# Set Up No More Sticky Notes With AI
+# Set Up 5-Minute Lead System With AI
 
 You do not need to know anything about GitHub or coding. ChatGPT, Claude, or Grok can tailor this lead tracker to your business in about 2 minutes.
 
@@ -23,7 +23,7 @@ Already have the tracker open? Click **Customize with AI** at the top of the pag
 Copy everything inside this box:
 
 ```text
-Hi! I'm a small business owner and I'm not technical. I have a free lead tracker called "No More Sticky Notes" (a single file named index.html). I want you to customize it for MY business. Please do not use coding jargon.
+Hi! I'm a small business owner and I'm not technical. I have a free lead tracker called "5-Minute Lead System" (a single file named index.html). I want you to customize it for MY business. Please do not use coding jargon.
 
 STEP 1. Ask me these 5 questions in one message, then wait for my answers:
 1. What trade or service do you sell? (for example HVAC, roofing, plumbing, lawn care)

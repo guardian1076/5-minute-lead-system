@@ -1,8 +1,8 @@
-# No More Sticky Notes
+# 5-Minute Lead System
 
 A free, dead-simple lead tracker and follow-up system for small business owners. It shows you which leads to call right now, keeps every cold lead moving for 7 days, and shows what slow follow-up is costing you.
 
-![No More Sticky Notes desktop preview](assets/preview-desktop.png)
+![5-Minute Lead System desktop preview](assets/preview-desktop.png)
 
 ## Never used GitHub? Start here
 
@@ -25,7 +25,7 @@ It opens in your web browser and works offline. Five sample leads are loaded so 
 Full instructions: [LLM-SETUP-PROMPT.md](LLM-SETUP-PROMPT.md)
 
 ```text
-Hi! I'm a small business owner and I'm not technical. I have a free lead tracker called "No More Sticky Notes" (a single file named index.html). I want you to customize it for MY business. Please do not use coding jargon.
+Hi! I'm a small business owner and I'm not technical. I have a free lead tracker called "5-Minute Lead System" (a single file named index.html). I want you to customize it for MY business. Please do not use coding jargon.
 
 STEP 1. Ask me these 5 questions in one message, then wait for my answers:
 1. What trade or service do you sell? (for example HVAC, roofing, plumbing, lawn care)
@@ -73,12 +73,12 @@ Download [leads-template.csv](leads-template.csv) and open it in Excel or Google
 - **Add and edit leads.** Name, phone, job or service, source, estimated value, stage, next follow-up date, and notes.
 - **7-day cold-lead checklist.** Five steps (Min 1, Hour 4, Day 2, Day 4, Day 7), each with a **Copy Script** button that fills in the lead's first name and job.
 - **Lead Math Calculator.** Enter your monthly ad spend, cost per lead, average job value, and close rates to see the monthly and yearly revenue you lose by calling cold leads late.
-- **Your data stays yours.** Load sample leads, clear all, export CSV, and back up or restore with JSON. Everything is saved on your device.
+- **Your data stays yours.** Load sample leads, export a spreadsheet for Excel or Google Sheets, and use **Save / Restore** to save a backup file, restore one, or clear all leads. Everything is saved on your device.
 - **Customize with AI.** One button copies the AI setup prompt so you can tailor the scripts to your trade.
 
 ## Your leads are private
 
-The tracker stores leads in your browser on the device you use. Nothing is uploaded to a server. Use **Backup JSON** to save a copy, and **Import JSON** to restore it or move it to another computer.
+The tracker stores leads in your browser on the device you use. Nothing is uploaded to a server. Use **Save / Restore**, then **Save Backup File**, to save a copy, and **Restore Backup File** to bring it back or move it to another computer.
 
 ## License
 

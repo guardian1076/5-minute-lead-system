@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>No More Sticky Notes | Speed-to-Lead &amp; Follow-Up Tracker</title>
+<title>5-Minute Lead System | Speed-to-Lead &amp; Follow-Up Tracker</title>
 <style>
   :root {
     --bg: #f4f6f9;
@@ -83,7 +83,17 @@
   .tabs { display: inline-flex; background: #e7ebf1; border-radius: 12px; padding: 4px; gap: 4px; }
   .tab { border: 0; background: transparent; padding: 9px 18px; border-radius: 9px; font-weight: 650; font-size: 14.5px; color: #475569; white-space: nowrap; }
   .tab[aria-selected="true"] { background: var(--card); color: var(--ink); box-shadow: var(--shadow); }
-  .toolbar { display: flex; gap: 8px; flex-wrap: wrap; }
+  .toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .menu-wrap { position: relative; }
+  .menu-wrap .chev { width: 16px; height: 16px; transition: transform .15s; }
+  .menu-wrap.open .chev { transform: rotate(180deg); }
+  .menu-wrap.open > .btn { border-color: #94a3b8; background: #f8fafc; }
+  .menu { position: absolute; right: 0; top: calc(100% + 8px); min-width: 220px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14); padding: 6px; z-index: 30; }
+  .menu-item { display: block; width: 100%; text-align: left; border: 0; background: transparent; padding: 10px 12px; border-radius: 8px; font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+  .menu-item:hover, .menu-item:focus-visible { background: #f1f5f9; outline: none; }
+  .menu-item.danger { color: var(--red); }
+  .menu-item.danger:hover, .menu-item.danger:focus-visible { background: var(--red-soft); }
+  .menu-sep { height: 1px; background: var(--line); margin: 6px 4px; }
 
   /* KPI */
   .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-bottom: 36px; }
@@ -295,10 +305,11 @@
     .controls { flex-direction: column; align-items: stretch; gap: 14px; margin-bottom: 22px; }
     .tabs { display: grid; grid-template-columns: 1fr 1fr; }
     .tab { padding: 9px 8px; font-size: 14px; }
-    .toolbar { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
-    .toolbar .btn { padding: 8px 6px; font-size: 13px; }
-    .toolbar .btn:nth-child(1), .toolbar .btn:nth-child(2) { grid-column: span 3; }
-    .toolbar .btn:nth-child(n+3) { grid-column: span 2; }
+    .toolbar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .toolbar .btn { padding: 9px 8px; font-size: 13.5px; }
+    .toolbar .menu-wrap { grid-column: 1 / -1; }
+    .toolbar .menu-wrap > .btn { width: 100%; }
+    .menu { left: 0; right: 0; }
     .kpis { grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 28px; }
     .kpi { padding: 14px 14px 13px 16px; }
     .kpi-label { font-size: 11px; letter-spacing: 0.03em; }
@@ -399,7 +410,7 @@ const SCRIPTS = [
         <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
       </div>
       <div>
-        <h1>No More Sticky Notes</h1>
+        <h1>5-Minute Lead System</h1>
         <p id="brandSub">Speed-to-Lead &amp; Follow-Up Tracker</p>
       </div>
     </div>
@@ -423,11 +434,20 @@ const SCRIPTS = [
       <button class="tab" role="tab" id="tabCalc" aria-selected="false" aria-controls="viewCalc" type="button">Lead Math Calculator</button>
     </div>
     <div class="toolbar" id="dataControls">
-      <button class="btn" id="sampleBtn" type="button">Load Sample Leads</button>
-      <button class="btn" id="clearBtn" type="button">Clear All</button>
-      <button class="btn" id="csvBtn" type="button">Export CSV</button>
-      <button class="btn" id="backupBtn" type="button">Backup JSON</button>
-      <button class="btn" id="importBtn" type="button">Import JSON</button>
+      <button class="btn" id="sampleBtn" type="button">Sample Leads</button>
+      <button class="btn" id="csvBtn" type="button">Export Spreadsheet</button>
+      <div class="menu-wrap" id="menuWrap">
+        <button class="btn" id="menuBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="dataMenu">
+          Save / Restore
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="menu hidden" id="dataMenu" role="menu" aria-labelledby="menuBtn">
+          <button class="menu-item" id="backupBtn" type="button" role="menuitem">Save Backup File</button>
+          <button class="menu-item" id="importBtn" type="button" role="menuitem">Restore Backup File</button>
+          <div class="menu-sep" role="separator"></div>
+          <button class="menu-item danger" id="clearBtn" type="button" role="menuitem">Clear All Leads</button>
+        </div>
+      </div>
       <input type="file" id="importFile" accept=".json,application/json" class="hidden">
     </div>
   </div>
@@ -681,11 +701,11 @@ const SCRIPTS = [
   var STAGES = ["New Lead", "Contacted", "Quoted", "Follow-Up", "Won", "Lost"];
   var CLOSED = ["Won", "Lost"];
   var SOURCES = ["Paid Ad", "Website", "Referral", "Other"];
-  var KEY = "noMoreStickyNotes.v1";
+  var KEY = "fiveMinuteLeadSystem.v1";
   var CALL_NOW_MS = 5 * 60 * 1000;
 
   var AI_PROMPT = [
-    "Hi! I'm a small business owner and I'm not technical. I have a free lead tracker called \"No More Sticky Notes\" (a single file named index.html). I want you to customize it for MY business. Please do not use coding jargon.",
+    "Hi! I'm a small business owner and I'm not technical. I have a free lead tracker called \"5-Minute Lead System\" (a single file named index.html). I want you to customize it for MY business. Please do not use coding jargon.",
     "",
     "STEP 1. Ask me these 5 questions in one message, then wait for my answers:",
     "1. What trade or service do you sell? (for example HVAC, roofing, plumbing, lawn care)",
@@ -722,7 +742,7 @@ const SCRIPTS = [
 
   function load() {
     try {
-      var raw = localStorage.getItem(KEY);
+      var raw = localStorage.getItem(KEY) || localStorage.getItem("noMoreStickyNotes.v1");
       if (!raw) return null;
       var data = JSON.parse(raw);
       if (!data || !Array.isArray(data.leads)) return null;
@@ -950,6 +970,7 @@ const SCRIPTS = [
 
   function renderPipeline() {
     var empty = state.leads.length === 0;
+    $("sampleBtn").textContent = empty ? "Load Sample Leads" : "Sample Leads";
     $("emptyState").classList.toggle("hidden", !empty);
     var table = state.view === "table";
     $("board").classList.toggle("hidden", empty || table);
@@ -1188,11 +1209,11 @@ const SCRIPTS = [
       return [l.name, l.phone, l.job, l.source, l.value, l.stage, l.nextFollowUp ? l.nextFollowUp.replace("T", " ") : "", l.notes, l.createdAt, done + " of " + SCRIPTS.length].map(csvCell).join(",");
     });
     download("leads-" + stamp() + ".csv", [head.join(",")].concat(rows).join("\n"), "text/csv;charset=utf-8");
-    toast("CSV exported");
+    toast("Spreadsheet downloaded");
   });
   $("backupBtn").addEventListener("click", function () {
-    download("sticky-notes-backup-" + stamp() + ".json", JSON.stringify({ app: "no-more-sticky-notes", version: 1, exportedAt: new Date().toISOString(), leads: state.leads, calc: state.calc }, null, 2), "application/json");
-    toast("Backup saved");
+    download("5-minute-lead-system-backup-" + stamp() + ".json", JSON.stringify({ app: "5-minute-lead-system", version: 1, exportedAt: new Date().toISOString(), leads: state.leads, calc: state.calc }, null, 2), "application/json");
+    toast("Backup file saved");
   });
   $("importBtn").addEventListener("click", function () { $("importFile").click(); });
   $("importFile").addEventListener("change", function (e) {
@@ -1211,13 +1232,33 @@ const SCRIPTS = [
         save();
         if (state.calc) { $("cSpend").value = state.calc.spend; $("cCpl").value = state.calc.cpl; $("cJob").value = state.calc.job; $("cNow").value = state.calc.now; $("cFast").value = state.calc.fast; }
         render();
-        toast("Imported " + state.leads.length + " leads");
+        toast("Restored " + state.leads.length + " leads");
       } catch (err) {
         toast("That file is not a valid backup");
       }
       $("importFile").value = "";
     };
     reader.readAsText(file);
+  });
+
+  // ---------- Save / Restore menu ----------
+  function setMenu(open) {
+    $("dataMenu").classList.toggle("hidden", !open);
+    $("menuWrap").classList.toggle("open", open);
+    $("menuBtn").setAttribute("aria-expanded", String(open));
+  }
+  function menuOpen() { return !$("dataMenu").classList.contains("hidden"); }
+  $("menuBtn").addEventListener("click", function (e) { e.stopPropagation(); setMenu(!menuOpen()); });
+  $("dataMenu").addEventListener("click", function () { setMenu(false); });
+  document.addEventListener("click", function (e) { if (menuOpen() && !$("menuWrap").contains(e.target)) setMenu(false); });
+  $("menuBtn").addEventListener("keydown", function (e) {
+    if (e.key === "ArrowDown") { e.preventDefault(); setMenu(true); $("backupBtn").focus(); }
+  });
+  $("dataMenu").addEventListener("keydown", function (e) {
+    var items = [$("backupBtn"), $("importBtn"), $("clearBtn")];
+    var i = items.indexOf(document.activeElement);
+    if (e.key === "ArrowDown") { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+    if (e.key === "ArrowUp") { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
   });
 
   // ---------- AI modal ----------
@@ -1245,7 +1286,8 @@ const SCRIPTS = [
 
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") return;
-    if ($("aiModal").classList.contains("open")) closeAi();
+    if (menuOpen()) { setMenu(false); $("menuBtn").focus(); }
+    else if ($("aiModal").classList.contains("open")) closeAi();
     else if ($("drawer").classList.contains("open")) closeDrawer();
   });
 
