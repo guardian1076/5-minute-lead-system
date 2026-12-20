@@ -4,8 +4,8 @@ A free, dead-simple lead tracker and follow-up system for small business owners.
 
 ## Start here: the live multi-device app
 
-- **Open the live app:** [https://five-minute-lead-system.infernogrowth.workers.dev](https://five-minute-lead-system.infernogrowth.workers.dev)
-- **Download the Playbook PDF:** [5-Minute Lead System Playbook (PDF)](https://five-minute-lead-system.infernogrowth.workers.dev/5-Minute-Lead-System-Playbook.pdf), or grab [5-Minute-Lead-System-Playbook.pdf](5-Minute-Lead-System-Playbook.pdf) from this repo.
+- **Open the live app:** [https://5minleads.com](https://5minleads.com)
+- **Download the Playbook PDF:** [5-Minute Lead System Playbook (PDF)](https://5minleads.com/5-Minute-Lead-System-Playbook.pdf), or grab [5-Minute-Lead-System-Playbook.pdf](5-Minute-Lead-System-Playbook.pdf) from this repo.
 
 The live app works on phones and laptops. Try it in Demo Mode right away with five sample leads. When you are ready, click **Create Free Workspace**, pick a Team PIN, and click **Invite Staff** to share your Team Invite Link. Anyone on your team opens that link, types their name and the Team PIN, and sees the same pipeline, synced live across every device.
 
@@ -17,7 +17,7 @@ You do not need an account, and you do not need to install anything. Pick the op
 
 ### Option 1: Use the live app (1 click)
 
-Open [the live 5-Minute Lead System](https://five-minute-lead-system.infernogrowth.workers.dev). Nothing to install.
+Open [the live 5-Minute Lead System](https://5minleads.com). Nothing to install.
 
 ### Option 2: Offline single-file version
 
