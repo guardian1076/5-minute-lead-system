@@ -2,20 +2,30 @@
 
 A free, dead-simple lead tracker and follow-up system for small business owners. It shows you which leads to call right now, keeps every cold lead moving for 7 days, and shows what slow follow-up is costing you.
 
+## Start here: the live multi-device app
+
+- **Open the live app:** [https://five-minute-lead-system.infernogrowth.workers.dev](https://five-minute-lead-system.infernogrowth.workers.dev)
+- **Download the Playbook PDF:** [5-Minute Lead System Playbook (PDF)](https://five-minute-lead-system.infernogrowth.workers.dev/5-Minute-Lead-System-Playbook.pdf), or grab [5-Minute-Lead-System-Playbook.pdf](5-Minute-Lead-System-Playbook.pdf) from this repo.
+
+The live app works on phones and laptops. Try it in Demo Mode right away with five sample leads. When you are ready, click **Create Free Workspace**, pick a Team PIN, and click **Invite Staff** to share your Team Invite Link. Anyone on your team opens that link, types their name and the Team PIN, and sees the same pipeline, synced live across every device.
+
 ![5-Minute Lead System desktop preview](assets/preview-desktop.png)
 
 ## Never used GitHub? Start here
 
 You do not need an account, and you do not need to install anything. Pick the option that fits you.
 
-### Option 1: Open and use it right now (1 click)
+### Option 1: Use the live app (1 click)
 
-- **Try it live in your browser:** [Open 5-Minute Lead System](https://guardian1076.github.io/5-minute-lead-system/) (your leads save privately on your own device)
-- **Or download it for offline use:** Click [**index.html**](index.html) in the file list above, tap **Download raw file**, and double-click it from your Downloads folder.
+Open [the live 5-Minute Lead System](https://five-minute-lead-system.infernogrowth.workers.dev). Nothing to install.
+
+### Option 2: Offline single-file version
+
+Prefer a version that saves leads only on your own device? Click [**index.html**](index.html) in the file list above, tap **Download raw file**, and double-click it from your Downloads folder. You can also try the [offline browser demo](https://guardian1076.github.io/5-minute-lead-system/).
 
 Five sample leads are loaded so you can see how it works. Open **Save / Restore** and click **Clear All Leads** when you are ready to add your own.
 
-### Option 2: Have ChatGPT, Claude, or Grok set it up for your business in 2 minutes
+### Option 3: Have ChatGPT, Claude, or Grok set up the offline version for your business in 2 minutes
 
 1. Open ChatGPT, Claude, or Grok and attach `index.html` (or paste the link to this repo).
 2. Paste the prompt below and send it.
@@ -23,7 +33,7 @@ Five sample leads are loaded so you can see how it works. Open **Save / Restore*
 
 Full instructions: [LLM-SETUP-PROMPT.md](LLM-SETUP-PROMPT.md)
 
-```text
+`text
 Hi! I'm a small business owner and I'm not technical. I have a free lead tracker called "5-Minute Lead System" (a single file named index.html). I want you to customize it for MY business. Please do not use coding jargon.
 
 STEP 1. Ask me these 5 questions in one message, then wait for my answers:
@@ -49,9 +59,9 @@ STEP 3. Give me:
    Step 1: Download the customized index.html file the AI gave you (on a phone, tap the file and choose Save or Download).
    Step 2: Find it in your Downloads folder.
    Step 3: Double-click it on a computer, or tap it on a phone and open it in your browser. It works offline and saves your leads on that device.
-```
+`
 
-### Option 3: Want a spreadsheet?
+### Option 4: Want a spreadsheet?
 
 Download [leads-template.csv](leads-template.csv) and open it in Excel or Google Sheets. It has the column headers and 3 example leads.
 
@@ -59,9 +69,10 @@ Download [leads-template.csv](leads-template.csv) and open it in Excel or Google
 
 | File | What it is |
 |---|---|
-| [`index.html`](index.html) | The lead tracker. One file, works offline, saves your leads in your browser. |
-| [`PLAYBOOK.md`](PLAYBOOK.md) | The 7-Day Cold-Lead Speed-to-Lead & Follow-Up Playbook, with every call, voicemail, and text script. |
-| [`LLM-SETUP-PROMPT.md`](LLM-SETUP-PROMPT.md) | The copy-paste prompt that gets an AI to customize the tracker for your business. |
+| [`5-Minute-Lead-System-Playbook.pdf`](5-Minute-Lead-System-Playbook.pdf) | The printable, executive-grade Playbook PDF with every call, voicemail, and text script. |
+| [`index.html`](index.html) | The offline lead tracker. One file, works offline, saves your leads in your browser. |
+| [`PLAYBOOK.md`](PLAYBOOK.md) | The 7-Day Cold-Lead Speed-to-Lead & Follow-Up Playbook in plain text. |
+| [`LLM-SETUP-PROMPT.md`](LLM-SETUP-PROMPT.md) | The copy-paste prompt that gets an AI to customize the offline tracker for your business. |
 | [`leads-template.csv`](leads-template.csv) | A spreadsheet template for Excel or Google Sheets. |
 
 ## What the tracker does
@@ -69,15 +80,16 @@ Download [leads-template.csv](leads-template.csv) and open it in Excel or Google
 - **Pipeline at a glance.** Four summary cards: Active Leads, Needs Fast Action, Pipeline Value, and Won Revenue.
 - **Card view or table view.** Track leads across six stages: New Lead, Contacted, Quoted, Follow-Up, Won, and Lost.
 - **Speed-to-lead flags.** Any New Lead older than 5 minutes gets a red **Call Now** flag. Any active lead past its next follow-up time gets an **Overdue** flag.
-- **Add and edit leads.** Name, phone, job or service, source, estimated value, stage, next follow-up date, and notes.
+- **Add and edit leads.** Name, phone, job or service, source, estimated value, stage, next follow-up date, assigned to, and notes.
 - **7-day cold-lead checklist.** Five steps (Min 1, Hour 4, Day 2, Day 4, Day 7), each with a **Copy Script** button that fills in the lead's first name and job.
+- **Playbook tab.** Read the full 7-day playbook inside the app, or download the PDF.
 - **Lead Math Calculator.** Enter your monthly ad spend, cost per lead, average job value, and close rates to see the monthly and yearly revenue you lose by calling cold leads late.
-- **Your data stays yours.** Load sample leads, export a spreadsheet for Excel or Google Sheets, and use **Save / Restore** to save a backup file, restore one, or clear all leads. Everything is saved on your device.
-- **Customize with AI.** One button copies the AI setup prompt so you can tailor the scripts to your trade.
+- **Team sync (live app).** Create a free workspace, invite staff with a link and Team PIN, and every change syncs live across phones and laptops.
+- **Export.** Download your leads as a spreadsheet for Excel or Google Sheets.
 
-## Your leads are private
+## Your leads
 
-The tracker stores leads in your browser on the device you use. Nothing is uploaded to a server. Use **Save / Restore**, then **Save Backup File**, to save a copy, and **Restore Backup File** to bring it back or move it to another computer.
+In the live app, leads in a workspace are saved online so your team can share them, and only people with your Workspace Code and Team PIN can open them. In Demo Mode and in the offline `index.html`, leads stay in your browser on the device you use.
 
 ## License
 
