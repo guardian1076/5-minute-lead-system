@@ -33,7 +33,7 @@ Five sample leads are loaded so you can see how it works. Open **Save / Restore*
 
 Full instructions: [LLM-SETUP-PROMPT.md](LLM-SETUP-PROMPT.md)
 
-`text
+```text
 Hi! I'm a small business owner and I'm not technical. I have a free lead tracker called "5-Minute Lead System" (a single file named index.html). I want you to customize it for MY business. Please do not use coding jargon.
 
 STEP 1. Ask me these 5 questions in one message, then wait for my answers:
@@ -59,7 +59,7 @@ STEP 3. Give me:
    Step 1: Download the customized index.html file the AI gave you (on a phone, tap the file and choose Save or Download).
    Step 2: Find it in your Downloads folder.
    Step 3: Double-click it on a computer, or tap it on a phone and open it in your browser. It works offline and saves your leads on that device.
-`
+```
 
 ### Option 4: Want a spreadsheet?
 
